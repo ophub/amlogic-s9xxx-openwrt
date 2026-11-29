@@ -28,6 +28,7 @@ on:
           - e25
           - e52c
           - e54c
+          - e54c-dsa
           - ht2
           - h28k
           - h66k

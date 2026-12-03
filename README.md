@@ -146,18 +146,18 @@ sudo apt-get install -y $(cat make-openwrt/scripts/ubuntu2404-make-openwrt-depen
 | -k | Kernel | Specify the [kernel](https://github.com/ophub/kernel/releases/tag/kernel_stable) version, such as `-k 5.10.125`. Connect multiple kernels with `_`, such as `-k 5.10.125_5.15.50`. The kernel version freely specified by the `-k` parameter is only valid for kernels using `stable/flippy/beta`. Other kernel series such as [rk3588](https://github.com/ophub/kernel/releases/tag/kernel_rk3588) / [rk35xx](https://github.com/ophub/kernel/releases/tag/kernel_rk35xx) can only use specific kernels. |
 | -a | AutoKernel | Set whether to automatically adopt the latest version of the same series of kernels. When set to `true`, it will automatically search the kernel repository for updates in the same series as the kernel specified in `-k`, such as 5.10.125, and will automatically switch to the latest version if there is a version later than 5.10.125. When set to `false`, it will compile the specified version of the kernel. Default: `true` |
 | -p | IP | Set the default IP address of the OpenWrt system, for example: `-p 10.1.1.1`. Default: `192.168.1.1` |
-| -s | Size | Set the size of the system image partitions. When setting only the ROOTFS partition size, you can specify a single value, for example: `-s 1024`. When setting both BOOTFS and ROOTFS partition sizes, use / to connect the two values, for example: `-s 256/1024`. Default: `256/1024` |
+| -s | Size | Set the size of the system image partitions. When setting only the ROOTFS partition size, you can specify a single value, for example: `-s 1536`. When setting both BOOTFS and ROOTFS partition sizes, use / to connect the two values, for example: `-s 384/1536`. Default: `384/1536` |
 | -n | BuilderName | Set the signature of the OpenWrt system builder. Do not include spaces when setting signatures. Default: `none` |
 
 - `sudo ./remake` : Use default configuration, use the latest kernel package in the kernel library, and package all models of TV boxes.
 - `sudo ./remake -b s905x3 -k 6.1.10` : Recommended. Use the default configuration for related kernel packaging.
 - `sudo ./remake -b s905x3 -k 6.1.y` : Package the relevant kernels using the default configuration; the kernel utilizes the latest version of the 6.1.y series.
 - `sudo ./remake -b s905x3_s905d -k 6.1.10_5.15.50` : Use the default configuration and package multiple kernels at the same time. Use `_` to connect multiple kernel parameters.
-- `sudo ./remake -b s905x3 -k 6.1.10 -s 1024` : Use the default configuration, specify a kernel, a model for packaging, and set the firmware size to 1024 MiB.
+- `sudo ./remake -b s905x3 -k 6.1.10 -s 1536` : Use the default configuration, specify a kernel, a model for packaging, and set the firmware size to 1536 MiB.
 - `sudo ./remake -b s905x3_s905d` : Use default configuration, package all kernels for multiple models of TV boxes, use `_` to connect multiple models.
 - `sudo ./remake -k 6.1.10_5.15.50` : Use the default configuration, specify multiple kernels, package all models of TV boxes, and connect kernel packages with `_`.
 - `sudo ./remake -k 6.1.10_5.15.50 -a true` : Use the default configuration, specify multiple kernels, package all models of TV boxes, and connect kernel packages with `_`. Automatically upgrade to the latest kernel of the same series.
-- `sudo ./remake -s 1024 -k 6.1.10` : Use the default configuration, set the firmware size to 1024 MiB, and specify the kernel as 6.1.10 to package all models of TV boxes.
+- `sudo ./remake -s 1536 -k 6.1.10` : Use the default configuration, set the firmware size to 1536 MiB, and specify the kernel as 6.1.10 to package all models of TV boxes.
 
 ## Use GitHub Actions for Compilation
 
@@ -191,7 +191,7 @@ These parameters correspond to the `local packaging command`, please refer to th
 | openwrt_kernel | 6.12.y_6.18.y | Set the kernel version, functionality refers to `-k` |
 | auto_kernel | true | Set whether to automatically adopt the latest version of the same series of kernels, functionality refers to `-a` |
 | openwrt_ip | 192.168.1.1 | Set the default IP address of the OpenWrt system, functionality refers to `-p` |
-| openwrt_size | 256/1024 | Set the size of the system BOOTFS and ROOTFS partitions, functionality refers to `-s` |
+| openwrt_size | 384/1536 | Set the size of the system BOOTFS and ROOTFS partitions, functionality refers to `-s` |
 | openwrt_files | false | Adds custom OpenWrt files. If set, all files in this directory will be copied to [common-files](make-openwrt/openwrt-files/common-files). The directory structure must mirror the OpenWrt root directory to ensure files are correctly overlaid (e.g., default configuration files should be placed under `etc/config/`). |
 | builder_name | None | Set the signature of the OpenWrt system builder, functionality refers to `-n` |
 

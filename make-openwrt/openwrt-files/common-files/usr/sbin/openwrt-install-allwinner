@@ -173,9 +173,9 @@ create_partition() {
 
     # Set partition size (Unit: MiB)
     BLANK1="16"
-    BOOT="256"
-    ROOT1="960"
-    ROOT2="960"
+    BOOT="384"
+    ROOT1="1536"
+    ROOT2="1536"
 
     # Format emmc disk
     echo -e "${INFO} Creating MBR partition table..."

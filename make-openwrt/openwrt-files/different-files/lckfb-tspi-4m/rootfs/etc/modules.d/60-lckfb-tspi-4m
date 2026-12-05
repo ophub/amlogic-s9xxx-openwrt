@@ -1,0 +1,14 @@
+can-raw
+dw-mipi-csi2rx
+gpio-ir-recv
+hantro-vpu
+imx415
+panthor
+pwm-fan
+rockchip-cif
+rockchip-rga
+rockchip-vdec
+rockchip_canfd
+rockchipdrm
+rocket
+synopsys-hdmirx

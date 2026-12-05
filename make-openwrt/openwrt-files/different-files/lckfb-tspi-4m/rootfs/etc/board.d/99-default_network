@@ -1,0 +1,18 @@
+#!/bin/sh
+
+. /lib/functions/uci-defaults.sh
+
+lan=""
+wan=""
+for dev in /sys/class/net/*; do
+    case "$(readlink -f "$dev/device")" in
+        */fe1b0000.ethernet) lan="${dev##*/}" ;;
+        */fe1c0000.ethernet) wan="${dev##*/}" ;;
+    esac
+done
+
+if [ -n "$lan" ] && [ -n "$wan" ]; then
+    board_config_update
+    ucidef_set_interfaces_lan_wan "$lan" "$wan"
+    board_config_flush
+fi

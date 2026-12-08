@@ -450,7 +450,7 @@ find_openwrt() {
     # Extract the OpenWrt release information file
     source_release_file="etc/openwrt_release"
     temp_dir="$(mktemp -d)"
-    (cd "${temp_dir}" && tar -mxzf "${openwrt_path}/${openwrt_default_file}" "./${source_release_file}" 2>/dev/null)
+    (cd "${temp_dir}" && tar --no-same-owner -mxzf "${openwrt_path}/${openwrt_default_file}" "./${source_release_file}" 2>/dev/null)
     # Extract custom release parameters
     [[ -f "${temp_dir}/${source_release_file}" ]] && {
         # Load the OpenWrt release information
@@ -656,7 +656,7 @@ download_kernel() {
                     [[ "${_curl_ok}" -eq 1 ]] || error_msg "Failed to download the kernel files."
 
                     # Extract the kernel files
-                    tar -mxzf "${kernel_path}/${key}/${kernel_var}.tar.gz" -C "${kernel_path}/${key}" ||
+                    tar --no-same-owner -mxzf "${kernel_path}/${key}/${kernel_var}.tar.gz" -C "${kernel_path}/${key}" ||
                         error_msg "[ ${kernel_var} ] kernel archive extraction failed."
                 else
                     echo -e "${INFO} (${x}.${i}) [ ${key} - ${kernel_var} ] Kernel already exists locally."
@@ -910,35 +910,35 @@ extract_openwrt() {
     btrfs subvolume create "${tag_rootfs}/etc" >/dev/null 2>&1
 
     # Unzip the OpenWrt rootfs file
-    tar -mxzf "${openwrt_path}/${openwrt_default_file}" -C "${tag_rootfs}"
+    tar -mxzf "${openwrt_path}/${openwrt_default_file}" -C "${tag_rootfs}" || error_msg "Failed to extract the OpenWrt rootfs."
     [[ -n "${tag_rootfs}" && -d "${tag_rootfs}/lib/modules" ]] && rm -rf "${tag_rootfs}/lib/modules"/*
     rm -f "${tag_rootfs}/rom/sbin/firstboot"
 
     # Copy the common files
-    [[ -d "${common_files}" ]] && cp -af --no-preserve=ownership "${common_files}/." "${tag_rootfs}"
+    [[ -d "${common_files}" ]] && { cp -af --no-preserve=ownership "${common_files}/." "${tag_rootfs}" || error_msg "Failed to copy common rootfs files."; }
 
     # Copy the platform files
     platform_bootfs="${platform_files}/${PLATFORM}/bootfs"
     platform_rootfs="${platform_files}/${PLATFORM}/rootfs"
-    [[ -d "${platform_bootfs}" ]] && cp -rf "${platform_bootfs}/." "${tag_bootfs}"
-    [[ -d "${platform_rootfs}" ]] && cp -af --no-preserve=ownership "${platform_rootfs}/." "${tag_rootfs}"
+    [[ -d "${platform_bootfs}" ]] && { cp -rf "${platform_bootfs}/." "${tag_bootfs}" || error_msg "Failed to copy platform boot files."; }
+    [[ -d "${platform_rootfs}" ]] && { cp -af --no-preserve=ownership "${platform_rootfs}/." "${tag_rootfs}" || error_msg "Failed to copy platform rootfs files."; }
 
     # Copy the different files
     different_bootfs="${different_files}/${board}/bootfs"
     different_rootfs="${different_files}/${board}/rootfs"
-    [[ -d "${different_bootfs}" ]] && cp -rf "${different_bootfs}/." "${tag_bootfs}"
-    [[ -d "${different_rootfs}" ]] && cp -af --no-preserve=ownership "${different_rootfs}/." "${tag_rootfs}"
+    [[ -d "${different_bootfs}" ]] && { cp -rf "${different_bootfs}/." "${tag_bootfs}" || error_msg "Failed to copy board boot files."; }
+    [[ -d "${different_rootfs}" ]] && { cp -af --no-preserve=ownership "${different_rootfs}/." "${tag_rootfs}" || error_msg "Failed to copy board rootfs files."; }
 
     # Copy the bootloader files
     [[ -d "${tag_rootfs}/lib/u-boot" ]] || mkdir -p "${tag_rootfs}/lib/u-boot"
     [[ -n "${tag_rootfs}" && -d "${tag_rootfs}/lib/u-boot" ]] && rm -rf "${tag_rootfs}/lib/u-boot"/*
-    [[ -d "${bootloader_path}" ]] && cp -af --no-preserve=ownership "${bootloader_path}/." "${tag_rootfs}/lib/u-boot"
+    [[ -d "${bootloader_path}" ]] && { cp -af --no-preserve=ownership "${bootloader_path}/." "${tag_rootfs}/lib/u-boot" || error_msg "Failed to copy bootloader files."; }
 
     # Copy the Amlogic overload files
     [[ "${PLATFORM}" == "amlogic" ]] && {
         for au in "${amlogic_uboot[@]}"; do
             if [[ -f "${uboot_path}/${PLATFORM}/overload/u-boot-${au}" ]]; then
-                cp -f "${uboot_path}/${PLATFORM}/overload/u-boot-${au}" "${tag_bootfs}"
+                cp -f "${uboot_path}/${PLATFORM}/overload/u-boot-${au}" "${tag_bootfs}" || error_msg "Failed to copy the Amlogic overload file."
             else
                 error_msg "The [ u-boot-${au} ] file is missing in the [ ${uboot_path}/${PLATFORM}/overload ] directory."
             fi
@@ -962,21 +962,21 @@ replace_kernel() {
     [[ -s "${kernel_boot}" && -s "${kernel_dtb}" && -s "${kernel_modules}" ]] || error_msg "Required kernel archives are missing."
 
     # 01. For /boot five files
-    tar -mxzf ${kernel_boot} -C ${tag_bootfs}
-    [[ "${PLATFORM}" == "allwinner" ]] && (cd ${tag_bootfs} && cp -f uInitrd-${kernel_name} uInitrd && cp -f vmlinuz-${kernel_name} Image)
-    [[ "${PLATFORM}" == "amlogic" ]] && (cd ${tag_bootfs} && cp -f uInitrd-${kernel_name} uInitrd && cp -f vmlinuz-${kernel_name} zImage)
+    tar --no-same-owner -mxzf "${kernel_boot}" -C "${tag_bootfs}" || error_msg "Failed to extract boot files."
+    [[ "${PLATFORM}" == "allwinner" ]] && { (cd "${tag_bootfs}" && cp -f "uInitrd-${kernel_name}" uInitrd && cp -f "vmlinuz-${kernel_name}" Image) || error_msg "Failed to prepare Allwinner boot files."; }
+    [[ "${PLATFORM}" == "amlogic" ]] && { (cd "${tag_bootfs}" && cp -f "uInitrd-${kernel_name}" uInitrd && cp -f "vmlinuz-${kernel_name}" zImage) || error_msg "Failed to prepare Amlogic boot files."; }
     [[ "${PLATFORM}" == "rockchip" ]] && (cd ${tag_bootfs} && ln -sf uInitrd-${kernel_name} uInitrd && ln -sf vmlinuz-${kernel_name} Image)
     [[ "$(ls ${tag_bootfs}/*${kernel_name} -l 2>/dev/null | grep "^-" | wc -l)" -ge "2" ]] || error_msg "The /boot files is missing."
     [[ "${PLATFORM}" == "amlogic" ]] && get_textoffset "${tag_bootfs}/zImage"
 
     # 02. For /boot/dtb/${PLATFORM}/*
     [[ -d "${tag_bootfs}/dtb/${PLATFORM}" ]] || mkdir -p ${tag_bootfs}/dtb/${PLATFORM}
-    tar -mxzf ${kernel_dtb} -C ${tag_bootfs}/dtb/${PLATFORM}
+    tar --no-same-owner -mxzf "${kernel_dtb}" -C "${tag_bootfs}/dtb/${PLATFORM}" || error_msg "Failed to extract DTB files."
     [[ "${PLATFORM}" == "rockchip" ]] && ln -sf dtb ${tag_bootfs}/dtb-${kernel_name}
     [[ "$(ls ${tag_bootfs}/dtb/${PLATFORM} -l 2>/dev/null | grep "^-" | wc -l)" -ge "2" ]] || error_msg "/boot/dtb/${PLATFORM} files is missing."
 
     # 03. For /lib/modules/${kernel_name}
-    tar -mxzf ${kernel_modules} -C ${tag_rootfs}/lib/modules
+    tar --no-same-owner -mxzf "${kernel_modules}" -C "${tag_rootfs}/lib/modules" || error_msg "Failed to extract kernel modules."
     (cd ${tag_rootfs}/lib/modules/${kernel_name}/ && rm -f build source *.ko 2>/dev/null && find ./ -type f -name '*.ko' -exec ln -s {} ./ \;)
     [[ "$(ls ${tag_rootfs}/lib/modules/${kernel_name} -l 2>/dev/null | grep "^d" | wc -l)" -eq "1" ]] || error_msg "/usr/lib/modules kernel folder is missing."
 
@@ -992,7 +992,7 @@ refactor_bootfs() {
     [[ "${PLATFORM}" == "amlogic" && "${need_overload}" == "yes" ]] && {
         # Add u-boot.ext for Amlogic 5.10 kernel
         if [[ -n "${UBOOT_OVERLOAD}" && -f "${UBOOT_OVERLOAD}" ]]; then
-            cp -f "${UBOOT_OVERLOAD}" u-boot.ext
+            cp -f "${UBOOT_OVERLOAD}" u-boot.ext || error_msg "Failed to copy u-boot.ext."
             chmod +x u-boot.ext
         elif [[ -z "${UBOOT_OVERLOAD}" || ! -f "${UBOOT_OVERLOAD}" ]]; then
             error_msg "${board} does not support kernel ${kernel}, required u-boot overload file is missing."
@@ -1224,7 +1224,7 @@ EOF
     # Add wireless master mode (Amlogic only: on other platforms it breaks HE/AX setup)
     wireless_mac80211="lib/netifd/wireless/mac80211.sh"
     [[ "${PLATFORM}" == "amlogic" && -f "${wireless_mac80211}" ]] && {
-        cp -f ${wireless_mac80211} ${wireless_mac80211}.bak
+        cp -f "${wireless_mac80211}" "${wireless_mac80211}.bak" || error_msg "Failed to back up the wireless configuration."
         sed -i "s|iw |ipconfig |g" ${wireless_mac80211}
     }
 

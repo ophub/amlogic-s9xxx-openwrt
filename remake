@@ -1216,10 +1216,16 @@ EOF
 
     # Add w152d firmware
     [[ "${board}" == "w152d" ]] && {
-        local fw_dir="${tag_rootfs}/usr/lib/firmware" fw_file
+        local fw_dir="${tag_rootfs}/lib/firmware" fw_file
         for fw_file in wcnmodem.bin wifi_56630001_3ant.ini; do
             [[ -s "${fw_dir}/uwe5622_sc3255/${fw_file}" ]] && ln -sfn "uwe5622_sc3255/${fw_file}" "${fw_dir}/${fw_file}"
         done
+    }
+
+    # Use the board-specific Realtek RTL8822CS Bluetooth config (UART at 1 Mbaud) on ty1612
+    [[ "${board}" == "s905l3b-ty1612" ]] && {
+        local bt_dir="${tag_rootfs}/lib/firmware/rtl_bt"
+        [[ -s "${bt_dir}/rtl8822cs_config_2.bin" ]] && cp -f "${bt_dir}/rtl8822cs_config_2.bin" "${bt_dir}/rtl8822cs_config.bin"
     }
 
     # Add wireless master mode (Amlogic only: on other platforms it breaks HE/AX setup)

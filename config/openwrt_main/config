@@ -1624,6 +1624,7 @@ CONFIG_BUSYBOX_DEFAULT_FEATURE_IPC_SYSLOG_BUFFER_SIZE=0
 # CONFIG_BUSYBOX_CONFIG_IP is not set
 # CONFIG_BUSYBOX_CONFIG_FEATURE_IP_LINK is not set
 # CONFIG_BUSYBOX_CONFIG_PIDOF is not set
+# CONFIG_BUSYBOX_CONFIG_ASH_BASH_COMPAT is not set
 # CONFIG_PACKAGE_busybox-selinux is not set
 CONFIG_PACKAGE_ca-bundle=y
 CONFIG_PACKAGE_ca-certificates=y
@@ -1899,6 +1900,7 @@ CONFIG_ZABBIX_POSTGRESQL=y
 
 # CONFIG_PACKAGE_sudo is not set
 # CONFIG_PACKAGE_syslog-ng is not set
+# CONFIG_PACKAGE_uapi is not set
 # end of Administration
 
 #
@@ -1944,7 +1946,6 @@ CONFIG_PACKAGE_u-boot-qemu_armv8=y
 # CONFIG_PACKAGE_pkgconf is not set
 # CONFIG_PACKAGE_tmon is not set
 # CONFIG_PACKAGE_trace-cmd is not set
-# CONFIG_PACKAGE_trace-cmd-extra is not set
 # CONFIG_PACKAGE_valgrind is not set
 # end of Development
 
@@ -3062,6 +3063,7 @@ CONFIG_PACKAGE_kmod-wireguard=y
 # CONFIG_PACKAGE_kmod-6lowpan is not set
 # CONFIG_PACKAGE_kmod-bcma is not set
 # CONFIG_PACKAGE_kmod-button-hotplug is not set
+# CONFIG_PACKAGE_kmod-dma-buf-heap-system is not set
 CONFIG_PACKAGE_kmod-eeprom-93cx6=y
 # CONFIG_PACKAGE_kmod-eeprom-at24 is not set
 # CONFIG_PACKAGE_kmod-eeprom-at25 is not set
@@ -3128,6 +3130,7 @@ CONFIG_PACKAGE_kmod-wdt-sp805=y
 # PSE-PD / PoE support
 #
 # CONFIG_PACKAGE_kmod-pse-hasivo-hs104 is not set
+# CONFIG_PACKAGE_kmod-pse-icplus-ip804 is not set
 # CONFIG_PACKAGE_kmod-pse-pd is not set
 # CONFIG_PACKAGE_kmod-pse-pd692x0 is not set
 # CONFIG_PACKAGE_kmod-pse-regulator is not set
@@ -3148,6 +3151,7 @@ CONFIG_PACKAGE_kmod-wdt-sp805=y
 # CONFIG_PACKAGE_kmod-rtc-optee is not set
 # CONFIG_PACKAGE_kmod-rtc-pcf2123 is not set
 # CONFIG_PACKAGE_kmod-rtc-pcf2127 is not set
+# CONFIG_PACKAGE_kmod-rtc-pcf85363 is not set
 # CONFIG_PACKAGE_kmod-rtc-pcf8563 is not set
 # CONFIG_PACKAGE_kmod-rtc-r7301 is not set
 # CONFIG_PACKAGE_kmod-rtc-rs5c372a is not set
@@ -3959,7 +3963,6 @@ CONFIG_PACKAGE_python3-ctypes=y
 # CONFIG_PACKAGE_python3-jsonschema is not set
 # CONFIG_PACKAGE_python3-jsonschema-specifications is not set
 # CONFIG_PACKAGE_python3-libmodbus is not set
-# CONFIG_PACKAGE_python3-libpass is not set
 # CONFIG_PACKAGE_python3-libtorrent is not set
 CONFIG_PACKAGE_python3-light=y
 
@@ -3999,6 +4002,7 @@ CONFIG_PACKAGE_python3-logging=y
 # CONFIG_PACKAGE_python3-packages is not set
 # CONFIG_PACKAGE_python3-packaging is not set
 # CONFIG_PACKAGE_python3-paho-mqtt is not set
+# CONFIG_PACKAGE_python3-passlib is not set
 # CONFIG_PACKAGE_python3-pexpect is not set
 # CONFIG_PACKAGE_python3-pillow is not set
 # CONFIG_PACKAGE_python3-pip is not set
@@ -5149,6 +5153,7 @@ CONFIG_FFMPEG_ICONV=y
 # CONFIG_PACKAGE_libfido2 is not set
 # CONFIG_PACKAGE_libflac is not set
 # CONFIG_PACKAGE_libfmt is not set
+# CONFIG_PACKAGE_libfreeaptx is not set
 # CONFIG_PACKAGE_libfreetype is not set
 # CONFIG_PACKAGE_libfstrm is not set
 # CONFIG_PACKAGE_libftdi1 is not set
@@ -5175,7 +5180,6 @@ CONFIG_PACKAGE_libgmp=y
 # CONFIG_PACKAGE_libhamlib is not set
 # CONFIG_PACKAGE_libhavege is not set
 # CONFIG_PACKAGE_libhiredis is not set
-# CONFIG_PACKAGE_libhttp-parser is not set
 # CONFIG_PACKAGE_libhwloc is not set
 # CONFIG_PACKAGE_libi2c is not set
 # CONFIG_PACKAGE_libical is not set
@@ -5189,6 +5193,7 @@ CONFIG_PACKAGE_libinih=y
 # CONFIG_PACKAGE_libinotifytools is not set
 # CONFIG_PACKAGE_libintl-full is not set
 CONFIG_PACKAGE_libiperf3=y
+# CONFIG_PACKAGE_libiperf3-ssl is not set
 # CONFIG_PACKAGE_libiw is not set
 CONFIG_PACKAGE_libiwinfo=y
 # CONFIG_PACKAGE_libjaylink is not set
@@ -5202,8 +5207,10 @@ CONFIG_PACKAGE_libjson-c=y
 CONFIG_PACKAGE_libkmod=y
 # CONFIG_PACKAGE_libksba is not set
 # CONFIG_PACKAGE_liblcms2 is not set
+# CONFIG_PACKAGE_libldac is not set
 # CONFIG_PACKAGE_libldns is not set
 # CONFIG_PACKAGE_libleptonica is not set
+# CONFIG_PACKAGE_libllhttp is not set
 # CONFIG_PACKAGE_libloragw is not set
 # CONFIG_PACKAGE_libltdl is not set
 # CONFIG_PACKAGE_liblto is not set
@@ -5492,7 +5499,6 @@ CONFIG_PACKAGE_terminfo=y
 # CONFIG_PACKAGE_xmlrpc-c-libxml2 is not set
 # CONFIG_PACKAGE_xmlrpc-c-server is not set
 # CONFIG_PACKAGE_xmlrpc-c-server-abyss is not set
-# CONFIG_PACKAGE_yajl is not set
 CONFIG_PACKAGE_zlib=y
 
 #
@@ -5603,6 +5609,7 @@ CONFIG_PACKAGE_luci-app-attendedsysupgrade=y
 # CONFIG_PACKAGE_luci-app-babeld is not set
 # CONFIG_PACKAGE_luci-app-banip is not set
 # CONFIG_PACKAGE_luci-app-bcp38 is not set
+# CONFIG_PACKAGE_luci-app-bird-babel is not set
 # CONFIG_PACKAGE_luci-app-bmx7 is not set
 # CONFIG_PACKAGE_luci-app-chrony is not set
 # CONFIG_PACKAGE_luci-app-cjdns is not set
@@ -6558,7 +6565,6 @@ CONFIG_PACKAGE_ddns-scripts-services=y
 # CONFIG_PACKAGE_nsd-control-setup is not set
 # CONFIG_PACKAGE_nsd-nossl is not set
 # CONFIG_PACKAGE_ohybridproxy is not set
-# CONFIG_PACKAGE_overture is not set
 # CONFIG_PACKAGE_pdns is not set
 # CONFIG_PACKAGE_pdns-ixfrdist is not set
 # CONFIG_PACKAGE_pdns-recursor is not set
@@ -6717,6 +6723,7 @@ CONFIG_WEECHAT_ZSTD=y
 # CONFIG_PACKAGE_batmand is not set
 # CONFIG_PACKAGE_bcp38 is not set
 # CONFIG_PACKAGE_bfdd is not set
+# CONFIG_PACKAGE_bird-babel-collector is not set
 # CONFIG_PACKAGE_bird2 is not set
 # CONFIG_PACKAGE_bird2c is not set
 # CONFIG_PACKAGE_bird2cl is not set
@@ -6767,11 +6774,14 @@ CONFIG_PACKAGE_relayd=y
 # CONFIG_PACKAGE_mosh-full is not set
 # CONFIG_PACKAGE_mosh-server is not set
 # CONFIG_PACKAGE_openssh-client is not set
+# CONFIG_PACKAGE_openssh-client-gssapi is not set
 # CONFIG_PACKAGE_openssh-client-utils is not set
 # CONFIG_PACKAGE_openssh-keygen is not set
 # CONFIG_PACKAGE_openssh-moduli is not set
 # CONFIG_PACKAGE_openssh-server is not set
+# CONFIG_PACKAGE_openssh-server-gssapi is not set
 # CONFIG_PACKAGE_openssh-server-pam is not set
+# CONFIG_PACKAGE_openssh-server-pam-gssapi is not set
 # CONFIG_PACKAGE_openssh-sftp-avahi-service is not set
 # CONFIG_PACKAGE_openssh-sftp-client is not set
 # CONFIG_PACKAGE_openssh-sftp-server is not set
@@ -7023,7 +7033,6 @@ CONFIG_PACKAGE_uhttpd-mod-ubus=y
 # CONFIG_PACKAGE_airmon-ng is not set
 # CONFIG_PACKAGE_alfred is not set
 CONFIG_PACKAGE_batctl-default=y
-# CONFIG_PACKAGE_batctl-full is not set
 # CONFIG_PACKAGE_batctl-tiny is not set
 # CONFIG_PACKAGE_dawn is not set
 # CONFIG_PACKAGE_dynapoint is not set
@@ -7298,7 +7307,6 @@ CONFIG_PACKAGE_ppp-mod-pppoe=y
 # CONFIG_PACKAGE_pppoe-discovery is not set
 # CONFIG_PACKAGE_pppossh is not set
 # CONFIG_PACKAGE_pppstats is not set
-CONFIG_PACKAGE_proto-bonding=y
 # CONFIG_PACKAGE_proxychains-ng is not set
 # CONFIG_PACKAGE_prplmesh is not set
 # CONFIG_PACKAGE_qcsuper is not set
@@ -7436,6 +7444,23 @@ CONFIG_PACKAGE_wwan=y
 # CONFIG_PACKAGE_mpd-mini is not set
 # CONFIG_PACKAGE_openal-soft is not set
 # CONFIG_PACKAGE_opus-tools is not set
+
+#
+# PipeWire feature selection
+#
+CONFIG_PIPEWIRE_ALSA=y
+CONFIG_PIPEWIRE_PULSE=y
+# CONFIG_PIPEWIRE_PULSE_TUNNEL is not set
+CONFIG_PIPEWIRE_UDEV=y
+# CONFIG_PIPEWIRE_DBUS is not set
+# CONFIG_PIPEWIRE_BLUETOOTH is not set
+# CONFIG_PIPEWIRE_RAOP is not set
+# CONFIG_PIPEWIRE_AVAHI is not set
+# CONFIG_PIPEWIRE_V4L2 is not set
+# CONFIG_PIPEWIRE_FFMPEG is not set
+# CONFIG_PIPEWIRE_SNDFILE is not set
+# end of PipeWire feature selection
+
 # CONFIG_PACKAGE_shine is not set
 
 #
@@ -7452,6 +7477,12 @@ CONFIG_SNAPCAST_VORBIS=y
 # end of Snapcast feature selection
 
 # CONFIG_PACKAGE_upmpdcli is not set
+
+#
+# WirePlumber feature selection
+#
+CONFIG_WIREPLUMBER_TOOLS=y
+# end of WirePlumber feature selection
 # end of Sound
 
 #

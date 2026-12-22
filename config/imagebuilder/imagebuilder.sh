@@ -222,6 +222,13 @@ rebuild_firmware() {
         ${config_list} \
         "
 
+    # The official OpenWrt APK-based releases (25.12+) do not publish perlbase-unicode
+    # in the aarch64_generic feed, skip it to avoid 'unable to select packages'
+    if [[ "${op_sourse}" == "openwrt" ]] && grep -q "CONFIG_USE_APK=y" .config; then
+        echo -e "${INFO} perlbase-unicode is not available in the official OpenWrt APK feed, skipping it."
+        my_packages="${my_packages//perlbase-unicode /}"
+    fi
+
     # Rebuild firmware
     make image PROFILE="" PACKAGES="${my_packages}" FILES="files"
 

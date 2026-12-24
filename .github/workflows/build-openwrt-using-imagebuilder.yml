@@ -15,13 +15,13 @@ on:
       releases_branch:
         description: "Select the releases branch"
         required: false
-        default: "openwrt:25.12.6"
+        default: "openwrt:25.12.7"
         type: choice
         options:
-          - openwrt:25.12.6
+          - openwrt:25.12.7
           - openwrt:24.10.8
           - immortalwrt:25.12.2
-          - immortalwrt:24.10.6
+          - immortalwrt:24.10.7
       openwrt_board:
         description: "Select device board"
         required: false

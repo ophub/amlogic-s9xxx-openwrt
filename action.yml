@@ -31,7 +31,7 @@ inputs:
     required: false
     default: "true"
   openwrt_size:
-    description: "Set the rootfs size(Unit: MiB)."
+    description: "Set boot/rootfs size(MiB)."
     required: false
     default: ""
   openwrt_ip:

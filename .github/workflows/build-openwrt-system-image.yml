@@ -335,7 +335,7 @@ on:
         default: "192.168.1.1"
         type: string
       openwrt_size:
-        description: "Set the image partition size."
+        description: "Set boot/rootfs size(MiB)."
         required: false
         default: "384/1536"
         type: string

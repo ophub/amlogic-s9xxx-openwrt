@@ -332,14 +332,12 @@ on:
         description: "Set OpenWrt default IP address."
         required: false
         default: "192.168.1.1"
-      openwrt_storage:
-        description: "Select image storage type."
+        type: string
+      openwrt_size:
+        description: "Set the image partition size."
         required: false
-        default: "save"
-        type: choice
-        options:
-          - save
-          - temp
+        default: "384/1536"
+        type: string
       builder_name:
         description: "Set OpenWrt builder signature."
         required: false
@@ -488,7 +486,7 @@ jobs:
                -o "${armsr_tarfile_path}/${openwrt_filename}"
           [[ "${?}" -ne "0" ]] && echo "Error: Download failed." && exit 1
 
-          echo "build_tag=OpenWrt_${{ matrix.branch }}_${{ inputs.openwrt_storage }}_$(date +"%Y.%m")" >> ${GITHUB_ENV}
+          echo "build_tag=OpenWrt_${{ matrix.branch }}_save_$(date +"%Y.%m")" >> ${GITHUB_ENV}
           df -hT ${PWD}
           echo "REPO_URL=${REPO_URL}" >> ${GITHUB_ENV}
           echo "REPO_NAME=${REPO_NAME}" >> ${GITHUB_ENV}
@@ -501,6 +499,7 @@ jobs:
         with:
           openwrt_path: openwrt/output/*rootfs.tar.gz
           openwrt_ip: ${{ inputs.openwrt_ip }}
+          openwrt_size: ${{ inputs.openwrt_size }}
           openwrt_board: ${{ inputs.openwrt_board }}
           openwrt_kernel: ${{ inputs.openwrt_kernel }}
           auto_kernel: ${{ inputs.auto_kernel }}

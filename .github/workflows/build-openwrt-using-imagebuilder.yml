@@ -335,6 +335,12 @@ on:
         description: "Set OpenWrt default IP address."
         required: false
         default: "192.168.1.1"
+        type: string
+      openwrt_size:
+        description: "Set the image partition size."
+        required: false
+        default: "384/1536"
+        type: string
       builder_name:
         description: "Set OpenWrt builder signature."
         required: false
@@ -437,6 +443,7 @@ jobs:
         with:
           openwrt_path: output/*rootfs.tar.gz
           openwrt_ip: ${{ inputs.openwrt_ip }}
+          openwrt_size: ${{ inputs.openwrt_size }}
           openwrt_board: ${{ inputs.openwrt_board }}
           openwrt_kernel: ${{ inputs.openwrt_kernel }}
           auto_kernel: ${{ inputs.auto_kernel }}

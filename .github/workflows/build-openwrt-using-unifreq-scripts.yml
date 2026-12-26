@@ -70,6 +70,7 @@ on:
         description: "Set OpenWrt default IP address"
         required: false
         default: "192.168.1.1"
+        type: string
       kernel_repo:
         description: "Set the kernel repository"
         required: false
@@ -103,14 +104,7 @@ on:
         description: "Set custom script loading path"
         required: false
         default: ""
-      openwrt_storage:
-        description: "Select image storage type."
-        required: false
-        default: "save"
-        type: choice
-        options:
-          - save
-          - temp
+        type: string
       builder_name:
         description: "Set OpenWrt builder signature."
         required: false
@@ -223,7 +217,7 @@ jobs:
               -o "${armsr_tarfile_path}/${openwrt_filename}"
           [[ "${?}" -ne "0" ]] && echo "Error: Download failed." && exit 1
 
-          echo "build_tag=OpenWrt_armv8_${{ inputs.openwrt_storage }}_$(date +"%Y.%m")" >> ${GITHUB_ENV}
+          echo "build_tag=OpenWrt_armv8_save_$(date +"%Y.%m")" >> ${GITHUB_ENV}
           echo "status=success" >> ${GITHUB_OUTPUT}
 
       - name: Package OpenWrt Firmware

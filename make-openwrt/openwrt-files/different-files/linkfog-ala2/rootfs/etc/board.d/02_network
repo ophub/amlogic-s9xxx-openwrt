@@ -11,7 +11,7 @@ check_mac_format() {
 # Set up network interfaces for Rockchip-based boards
 rockchip_setup_interfaces() {
     local board="$1"
-    ucidef_add_switch "switch0" "0:wan" "1:lan" "2:lan" "3:lan" "4:lan" "7t@eth0"
+    ucidef_set_interfaces_lan_wan "lan1 lan2 lan3 lan4" "wan"
 }
 
 # Set up MAC addresses for Rockchip-based boards

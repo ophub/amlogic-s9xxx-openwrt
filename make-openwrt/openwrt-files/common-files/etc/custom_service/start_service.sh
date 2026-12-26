@@ -164,8 +164,8 @@ if [[ -f "${todo_rootfs_resize}" && "$(cat "${todo_rootfs_resize}" 2>/dev/null |
     log_message "Automatic partition expansion (openwrt-tf) started."
 fi
 
-# For nsy-g16-plus/nsy-g68-plus/bdy-g18-pro boards (Rockchip)
-if [[ "${FDTFILE}" =~ ^(rk3568-nsy-g16-plus\.dtb|rk3568-nsy-g68-plus\.dtb|rk3568-bdy-g18-pro\.dtb)$ ]]; then
+# For nsy-g16-plus/nsy-g68-plus/bdy-g18-pro/linkfog-ala2 boards (Rockchip)
+if [[ "${FDTFILE}" =~ ^(rk3568-nsy-g16-plus\.dtb|rk3568-nsy-g68-plus\.dtb|rk3568-bdy-g18-pro\.dtb|rk3568-ala2\.dtb)$ ]]; then
     (
         # Wait for network to be up
         sleep 10

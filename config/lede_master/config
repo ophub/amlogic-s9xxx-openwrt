@@ -159,6 +159,7 @@ CONFIG_DEFAULT_luci-app-accesscontrol=y
 CONFIG_DEFAULT_luci-app-arpbind=y
 CONFIG_DEFAULT_luci-app-autoreboot=y
 CONFIG_DEFAULT_luci-app-ddns=y
+CONFIG_DEFAULT_luci-app-design-config=y
 CONFIG_DEFAULT_luci-app-filetransfer=y
 CONFIG_DEFAULT_luci-app-nlbwmon=y
 CONFIG_DEFAULT_luci-app-ssr-plus=y
@@ -546,6 +547,7 @@ CONFIG_TARGET_INIT_PATH="/usr/sbin:/usr/bin:/sbin:/bin"
 CONFIG_TARGET_INIT_ENV=""
 CONFIG_TARGET_INIT_CMD="/sbin/init"
 CONFIG_TARGET_INIT_SUPPRESS_STDERR=y
+CONFIG_VERSION_REPO="http://mirrors.pku.edu.cn/immortalwrt/releases/24.10.7"
 # CONFIG_VERSIONOPT is not set
 CONFIG_PER_FEED_REPO=y
 CONFIG_FEED_packages=y
@@ -3115,6 +3117,7 @@ CONFIG_PACKAGE_kmod-random-core=y
 # CONFIG_PACKAGE_kmod-reed-solomon is not set
 CONFIG_PACKAGE_kmod-regmap-core=y
 CONFIG_PACKAGE_kmod-regmap-i2c=y
+# CONFIG_PACKAGE_kmod-regulator-userspace-consumer is not set
 # CONFIG_PACKAGE_kmod-sdhci is not set
 # CONFIG_PACKAGE_kmod-serdev is not set
 # CONFIG_PACKAGE_kmod-serial-8250 is not set
@@ -5595,7 +5598,6 @@ CONFIG_PACKAGE_luci-app-arpbind=y
 # CONFIG_PACKAGE_luci-app-dcwapd is not set
 # CONFIG_PACKAGE_luci-app-ddns is not set
 # CONFIG_PACKAGE_luci-app-ddns-go is not set
-# CONFIG_PACKAGE_luci-app-design-config is not set
 CONFIG_PACKAGE_luci-app-diskman=y
 CONFIG_PACKAGE_luci-app-diskman_INCLUDE_btrfs_progs=y
 CONFIG_PACKAGE_luci-app-diskman_INCLUDE_lsblk=y
@@ -5649,6 +5651,7 @@ CONFIG_PACKAGE_luci-app-frps=y
 # CONFIG_PACKAGE_luci-app-mwan3 is not set
 # CONFIG_PACKAGE_luci-app-n2n is not set
 # CONFIG_PACKAGE_luci-app-natmap is not set
+# CONFIG_PACKAGE_luci-app-netbird is not set
 # CONFIG_PACKAGE_luci-app-netdata is not set
 # CONFIG_PACKAGE_luci-app-nextdns is not set
 # CONFIG_PACKAGE_luci-app-nfs is not set
@@ -5769,6 +5772,7 @@ CONFIG_PACKAGE_luci-app-wol=y
 # CONFIG_PACKAGE_luci-app-xinetd is not set
 # CONFIG_PACKAGE_luci-app-xlnetacc is not set
 # CONFIG_PACKAGE_luci-app-zerotier is not set
+# CONFIG_PACKAGE_luci-app-zmesh is not set
 # end of 3. Applications
 
 #
@@ -6924,6 +6928,8 @@ CONFIG_PACKAGE_ip-full=y
 # CONFIG_PACKAGE_libreswan is not set
 # CONFIG_PACKAGE_n2n is not set
 # CONFIG_PACKAGE_n2n-utils is not set
+# CONFIG_PACKAGE_netbird is not set
+# CONFIG_PACKAGE_netbird-server is not set
 # CONFIG_PACKAGE_ocserv is not set
 CONFIG_PACKAGE_openconnect=y
 
@@ -7096,6 +7102,18 @@ CONFIG_PACKAGE_uhttpd-mod-ubus=y
 # CONFIG_PACKAGE_reaver is not set
 # CONFIG_PACKAGE_wavemon is not set
 # CONFIG_PACKAGE_wifischedule is not set
+# CONFIG_PACKAGE_zmesh-agent is not set
+# CONFIG_PACKAGE_zmesh-backhaul is not set
+# CONFIG_PACKAGE_zmesh-ctl is not set
+# CONFIG_PACKAGE_zmesh-mod-aimesh is not set
+# CONFIG_PACKAGE_zmesh-mod-easymesh is not set
+# CONFIG_PACKAGE_zmesh-mod-owrt-ubus is not set
+# CONFIG_PACKAGE_zmesh-mod-tplink-tpds is not set
+# CONFIG_PACKAGE_zmesh-mod-zmesh-ext is not set
+# CONFIG_PACKAGE_zmesh-mod-zml2 is not set
+# CONFIG_PACKAGE_zmesh-mod-zte-oem is not set
+# CONFIG_PACKAGE_zmeshd is not set
+# CONFIG_PACKAGE_zmeshd-ir is not set
 # end of Wireless
 
 #
@@ -7345,8 +7363,8 @@ CONFIG_PACKAGE_odhcpd-ipv6only=y
 # CONFIG_PACKAGE_oor is not set
 # CONFIG_PACKAGE_open-iscsi is not set
 # CONFIG_PACKAGE_openlist is not set
-# CONFIG_PACKAGE_oping is not set
 # CONFIG_PACKAGE_oscam is not set
+# CONFIG_PACKAGE_oping is not set
 # CONFIG_PACKAGE_ostiary is not set
 # CONFIG_PACKAGE_pagekitec is not set
 # CONFIG_PACKAGE_pcapplusplus is not set
@@ -7370,6 +7388,8 @@ CONFIG_PACKAGE_ppp-mod-pppoe=y
 # CONFIG_PACKAGE_pppwn-cpp is not set
 # CONFIG_PACKAGE_proto-bonding is not set
 # CONFIG_PACKAGE_proxychains-ng is not set
+# CONFIG_PACKAGE_prplmesh is not set
+# CONFIG_PACKAGE_prplmesh-helper is not set
 # CONFIG_PACKAGE_ptunnel-ng is not set
 # CONFIG_PACKAGE_qiyougamebooster is not set
 # CONFIG_PACKAGE_quectel-cm is not set
@@ -7383,6 +7403,7 @@ CONFIG_PACKAGE_ppp-mod-pppoe=y
 # CONFIG_PACKAGE_rpcbind is not set
 # CONFIG_PACKAGE_rssileds is not set
 # CONFIG_PACKAGE_rsyslog is not set
+# CONFIG_PACKAGE_rtp2httpd is not set
 # CONFIG_PACKAGE_rustdesk-server is not set
 # CONFIG_PACKAGE_safe-search is not set
 # CONFIG_PACKAGE_samba36-server is not set
@@ -7536,6 +7557,7 @@ CONFIG_XRAY_CORE_NAIVE=y
 #
 # Boot Loaders
 #
+# CONFIG_PACKAGE_dumpimage is not set
 # CONFIG_PACKAGE_fconfig is not set
 # CONFIG_PACKAGE_fit-check-sign is not set
 # CONFIG_PACKAGE_uboot-envtools is not set
@@ -7789,6 +7811,11 @@ CONFIG_PACKAGE_ttyd=y
 # end of Terminal
 
 #
+# Userspace GPIO Drivers
+#
+# end of Userspace GPIO Drivers
+
+#
 # Video
 #
 # CONFIG_PACKAGE_kmscube is not set
@@ -7898,6 +7925,7 @@ CONFIG_PACKAGE_acpid=y
 # CONFIG_PACKAGE_base16384 is not set
 # CONFIG_PACKAGE_bc is not set
 # CONFIG_PACKAGE_bluelog is not set
+# CONFIG_PACKAGE_bluetooth-uart is not set
 # CONFIG_PACKAGE_bluez-daemon is not set
 # CONFIG_PACKAGE_bluez-tools is not set
 # CONFIG_PACKAGE_bluez-utils is not set
@@ -8211,6 +8239,7 @@ CONFIG_PACKAGE_pciutils=y
 # CONFIG_PACKAGE_plymouth is not set
 # CONFIG_PACKAGE_plymouth-plugin-ucode is not set
 # CONFIG_PACKAGE_plymouth-theme-openwrt-demo is not set
+# CONFIG_PACKAGE_pnpids is not set
 # CONFIG_PACKAGE_podman is not set
 # CONFIG_PACKAGE_podman-selinux is not set
 # CONFIG_PACKAGE_poemgr is not set
